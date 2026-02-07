@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevMax AI Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d33f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101322",
+                        "surface-dark": "#1a1d2d",
+                        "surface-hover": "#25293d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101322;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #282b39;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b3f54;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<div class="w-64 flex-shrink-0 flex flex-col justify-between bg-surface-dark border-r border-white/5 h-full">
+<div class="flex flex-col gap-4 p-4">
+<!-- Branding -->
+<div class="flex items-center gap-3 px-2 mb-4">
+<div class="bg-gradient-to-br from-primary to-blue-400 aspect-square rounded-full size-10 flex items-center justify-center text-white font-bold text-xl">
+                        R
+                    </div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">RevMax AI</h1>
+<p class="text-slate-400 text-xs font-normal leading-normal">Admin Console</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">price_check</span>
+<p class="text-sm font-medium leading-normal">Pricing Engine</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<p class="text-sm font-medium leading-normal">Competitors</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">analytics</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</nav>
+</div>
+<!-- Bottom Settings -->
+<div class="p-4 border-t border-white/5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<div class="flex items-center gap-3 px-3 py-2 mt-2">
+<img alt="Profile" class="rounded-full size-8 border border-white/10" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaTJyXg-3JN54yOd-meRn3WaRTldctAqCb_I08OTVB7wOH_xqtzzhq35SZgMvhyyBKi-3lP2dU1odzUqCSW17Tg2p0mB3MVA90j-WNSZGFXrqug9TVW3r-nYIVHMFFPoamR3zW-XexHXSvSf0_MBkwo-cPWn-_ddoYKDkeNdQdIyJMoBqRgHbcypBU0Nt9ctAcPBN_QNY9XyYpRCxep_-U3akUIixGGtSWbDlX2DiKlli156OmYzD8Nrwc0azy3IFFiMf0QV1YIg"/>
+<div class="flex flex-col">
+<p class="text-white text-xs font-medium">Sarah Jenkins</p>
+<p class="text-slate-500 text-[10px]">Property Manager</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-white/5 bg-background-dark/80 backdrop-blur-md sticky top-0 z-20">
+<div class="flex items-center gap-4">
+<h2 class="text-white text-lg font-medium">Dashboard Overview</h2>
+<span class="h-4 w-px bg-white/10"></span>
+<div class="flex items-center gap-2 text-slate-400 bg-surface-dark px-3 py-1.5 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-xs font-medium">Last 30 Days</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-9 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-lg hover:bg-surface-hover text-slate-400 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border border-background-dark"></span>
+</button>
+<button class="bg-primary hover:bg-primary/90 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export
+                    </button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-6 scroll-smooth">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-6">
+<!-- KPI Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: RevPAR -->
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">bedroom_parent</span>
+</div>
+<div class="flex flex-col gap-1 relative z-10">
+<div class="flex justify-between items-start">
+<p class="text-slate-400 text-sm font-medium">RevPAR</p>
+<span class="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-1 rounded font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                        5.2%
+                                    </span>
+</div>
+<p class="text-white text-3xl font-bold mt-2">$124.50</p>
+<p class="text-slate-500 text-xs mt-1">Revenue Per Available Room</p>
+</div>
+</div>
+<!-- Card 2: ADR -->
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-blue-400">payments</span>
+</div>
+<div class="flex flex-col gap-1 relative z-10">
+<div class="flex justify-between items-start">
+<p class="text-slate-400 text-sm font-medium">ADR</p>
+<span class="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-1 rounded font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                        1.2%
+                                    </span>
+</div>
+<p class="text-white text-3xl font-bold mt-2">$185.00</p>
+<p class="text-slate-500 text-xs mt-1">Average Daily Rate</p>
+</div>
+<!-- Mini Sparkline decorative -->
+<div class="absolute bottom-0 left-0 w-full h-12 opacity-20">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 200 50" width="100%">
+<path d="M0,40 C20,35 40,45 60,20 C80,5 100,30 120,25 C140,20 160,10 200,30 L200,50 L0,50 Z" fill="url(#gradient-adr)"></path>
+<defs>
+<lineargradient id="gradient-adr" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#60a5fa"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Card 3: Occupancy -->
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-orange-400">pie_chart</span>
+</div>
+<div class="flex flex-col gap-1 relative z-10">
+<div class="flex justify-between items-start">
+<p class="text-slate-400 text-sm font-medium">Occupancy Rate</p>
+<span class="bg-orange-500/10 text-orange-400 text-xs px-2 py-1 rounded font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span>
+                                        2.0%
+                                    </span>
+</div>
+<div class="flex items-end gap-3 mt-2">
+<p class="text-white text-3xl font-bold">78%</p>
+<p class="text-slate-500 text-sm mb-1 pb-0.5">/ 100%</p>
+</div>
+<div class="w-full bg-slate-700 h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-gradient-to-r from-orange-400 to-red-500 h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Revenue Trends (Large Line Chart) -->
+<div class="lg:col-span-2 bg-surface-dark border border-white/5 rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-white text-lg font-semibold">Revenue Trends</h3>
+<p class="text-slate-400 text-xs">Comparison over last 30 days</p>
+</div>
+<div class="text-white text-2xl font-bold tracking-tight">$45,200 <span class="text-sm font-normal text-slate-400 ml-1">Total</span></div>
+</div>
+<div class="flex-1 min-h-[300px] w-full relative">
+<!-- Chart SVG -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 300">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0d33f2" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#0d33f2" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#282b39" stroke-width="1" x1="0" x2="800" y1="250" y2="250"></line>
+<line stroke="#282b39" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="190" y2="190"></line>
+<line stroke="#282b39" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="130" y2="130"></line>
+<line stroke="#282b39" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="800" y1="70" y2="70"></line>
+<!-- Area Fill -->
+<path d="M0,200 C50,180 100,220 150,150 C200,80 250,120 300,100 C350,80 400,60 450,90 C500,120 550,100 600,60 C650,20 700,50 750,40 L800,20 V300 H0 Z" fill="url(#chartGradient)"></path>
+<!-- Line -->
+<path d="M0,200 C50,180 100,220 150,150 C200,80 250,120 300,100 C350,80 400,60 450,90 C500,120 550,100 600,60 C650,20 700,50 750,40 L800,20" fill="none" stroke="#0d33f2" stroke-linecap="round" stroke-width="3"></path>
+<!-- Interactive Point (Hover Simulation) -->
+<circle class="animate-pulse" cx="600" cy="60" fill="#0d33f2" r="6" stroke="white" stroke-width="2"></circle>
+</svg>
+<!-- Tooltip simulation -->
+<div class="absolute top-[10%] left-[72%] bg-surface-hover border border-white/10 p-2 rounded-lg shadow-lg pointer-events-none">
+<p class="text-xs text-slate-400">Oct 24</p>
+<p class="text-sm font-bold text-white">$2,450</p>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between text-xs text-slate-500 mt-4 px-2">
+<span>Oct 01</span>
+<span>Oct 05</span>
+<span>Oct 10</span>
+<span>Oct 15</span>
+<span>Oct 20</span>
+<span>Oct 25</span>
+<span>Oct 30</span>
+</div>
+</div>
+<!-- Actual vs Recommended (Vertical Bar Chart) -->
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6 flex flex-col">
+<h3 class="text-white text-lg font-semibold mb-1">Performance Analysis</h3>
+<p class="text-slate-400 text-xs mb-6">Actual Revenue vs AI Recommended</p>
+<div class="flex-1 flex flex-col justify-end gap-4 min-h-[300px]">
+<!-- Legend -->
+<div class="flex items-center gap-4 mb-2">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-400"></span>
+<span class="text-xs text-slate-400">Actual</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs text-slate-400">AI Projected</span>
+</div>
+</div>
+<!-- Bars Container -->
+<div class="flex justify-between items-end h-full w-full px-2 gap-2">
+<!-- Week 1 -->
+<div class="flex flex-col items-center gap-2 flex-1 group h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[80%]">
+<div class="w-2 bg-slate-600 rounded-t-sm h-[60%] group-hover:bg-slate-500 transition-colors relative"></div>
+<div class="w-2 bg-primary rounded-t-sm h-[75%] group-hover:bg-blue-600 transition-colors relative"></div>
+</div>
+<span class="text-[10px] text-slate-500">Wk 1</span>
+</div>
+<!-- Week 2 -->
+<div class="flex flex-col items-center gap-2 flex-1 group h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[80%]">
+<div class="w-2 bg-slate-600 rounded-t-sm h-[50%] group-hover:bg-slate-500 transition-colors relative"></div>
+<div class="w-2 bg-primary rounded-t-sm h-[85%] group-hover:bg-blue-600 transition-colors relative"></div>
+</div>
+<span class="text-[10px] text-slate-500">Wk 2</span>
+</div>
+<!-- Week 3 -->
+<div class="flex flex-col items-center gap-2 flex-1 group h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[80%]">
+<div class="w-2 bg-slate-600 rounded-t-sm h-[80%] group-hover:bg-slate-500 transition-colors relative"></div>
+<div class="w-2 bg-primary rounded-t-sm h-[90%] group-hover:bg-blue-600 transition-colors relative"></div>
+</div>
+<span class="text-[10px] text-slate-500">Wk 3</span>
+</div>
+<!-- Week 4 -->
+<div class="flex flex-col items-center gap-2 flex-1 group h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[80%]">
+<div class="w-2 bg-slate-600 rounded-t-sm h-[70%] group-hover:bg-slate-500 transition-colors relative"></div>
+<div class="w-2 bg-primary rounded-t-sm h-[65%] group-hover:bg-blue-600 transition-colors relative"></div>
+</div>
+<span class="text-[10px] text-slate-500">Wk 4</span>
+</div>
+<!-- Week 5 -->
+<div class="flex flex-col items-center gap-2 flex-1 group h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[80%]">
+<div class="w-2 bg-slate-600 rounded-t-sm h-[85%] group-hover:bg-slate-500 transition-colors relative"></div>
+<div class="w-2 bg-primary rounded-t-sm h-[95%] group-hover:bg-blue-600 transition-colors relative"></div>
+</div>
+<span class="text-[10px] text-slate-500">Wk 5</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Grid: Recent Activity / Quick Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6">
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white text-base font-semibold">AI Insights</h3>
+<button class="text-primary text-xs hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 p-3 rounded-lg bg-surface-hover/50 hover:bg-surface-hover transition-colors cursor-pointer">
+<div class="size-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+<span class="material-symbols-outlined text-xl">auto_graph</span>
+</div>
+<div>
+<p class="text-white text-sm font-medium">Demand Surge Detected</p>
+<p class="text-slate-400 text-xs">High booking probability for next weekend. Recommended +15% rate adjustment.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg bg-surface-hover/50 hover:bg-surface-hover transition-colors cursor-pointer">
+<div class="size-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 shrink-0">
+<span class="material-symbols-outlined text-xl">warning</span>
+</div>
+<div>
+<p class="text-white text-sm font-medium">Competitor Rate Drop</p>
+<p class="text-slate-400 text-xs">Hilton Downtown dropped rates by $20. Monitor occupancy closely.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white text-base font-semibold">Channel Mix</h3>
+<span class="material-symbols-outlined text-slate-500 text-sm">more_horiz</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Direct Booking</span>
+<span class="text-white font-medium">45%</span>
+</div>
+<div class="w-full bg-slate-800 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">OTA (Expedia, Booking.com)</span>
+<span class="text-white font-medium">35%</span>
+</div>
+<div class="w-full bg-slate-800 rounded-full h-1.5">
+<div class="bg-blue-400 h-1.5 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Corporate</span>
+<span class="text-white font-medium">20%</span>
+</div>
+<div class="w-full bg-slate-800 rounded-full h-1.5">
+<div class="bg-slate-500 h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevMax AI - Admin Input Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "primary-dark": "#0a46c2",
+                        "primary-light": "#3b7bf5",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1a202c",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for dark mode feeling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3748; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a5568; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Sidebar Navigation -->
+<aside class="flex w-72 flex-col justify-between border-r border-slate-200 dark:border-slate-800 bg-[#0f172a] dark:bg-[#0f172a] p-4 transition-all">
+<div class="flex flex-col gap-6">
+<!-- Logo -->
+<div class="flex items-center gap-3 px-2">
+<div class="flex items-center justify-center rounded-lg bg-primary p-2">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">hotel_class</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-white tracking-tight">RevMax AI</h1>
+<p class="text-xs text-slate-400 font-medium">Dynamic Pricing Engine</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="group flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: 'FILL' 1;">edit_square</span>
+<span class="text-sm font-semibold">Input</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">lightbulb</span>
+<span class="text-sm font-medium">Recommendations</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">analytics</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 22px;">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Profile / Bottom Actions -->
+<div class="flex flex-col gap-4 border-t border-slate-800 pt-4">
+<button class="group flex w-full items-center gap-3 rounded-lg px-3 py-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 22px;">help</span>
+<span class="text-sm font-medium">Support &amp; Docs</span>
+</button>
+<div class="flex items-center gap-3 px-2">
+<div class="relative h-10 w-10 overflow-hidden rounded-full border-2 border-slate-700">
+<img alt="Admin Profile Picture" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-7NS-Qtx3WYbKaNGEoM1q-37Y_gp-BR-EdXecU6iSmjc4C8iYIzrjywEBZF1quoJApsaYQD13IsUtnrICZK8dxbLAfK6odpUmYxac_eK0MsoW1xp9d8VqoLvBD9tTCBNMCDqvd8Qs408PC-d7cx0QGfhVo6wtzxXYjGeokbSyc9aEIxXJyfoXglOFCU6JDTKISlVpYAoRsKf0fASAOpWAYdtM7NgeIlpoYUrA-cH4Dzk4e2LqhOthvOVHRY4fEIL2S7MxV0Ck4w"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500">Revenue Manager</p>
+</div>
+<button class="ml-auto text-slate-500 hover:text-white">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_vert</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header -->
+<header class="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 px-6 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Admin Input Dashboard</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400" style="font-size: 20px;">search</span>
+<input class="h-10 w-64 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-10 pr-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search data..." type="text"/>
+</div>
+<button class="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8">
+<div class="mx-auto max-w-7xl flex flex-col gap-8">
+<!-- Top Metrics Cards -->
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark p-4 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="rounded-lg bg-primary/20 p-2 text-primary">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Current Occupancy</p>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">72%</h3>
+<span class="text-xs font-medium text-green-500">+5% vs last week</span>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark p-4 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="rounded-lg bg-emerald-500/20 p-2 text-emerald-500">
+<span class="material-symbols-outlined">attach_money</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">RevPAR</p>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">$145</h3>
+<span class="text-xs font-medium text-emerald-500">+12% YoY</span>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark p-4 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="rounded-lg bg-amber-500/20 p-2 text-amber-500">
+<span class="material-symbols-outlined">event</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Events</p>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">3</h3>
+<span class="text-xs font-medium text-slate-500">Local area</span>
+</div>
+</div>
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark p-4 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="rounded-lg bg-rose-500/20 p-2 text-rose-500">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Avg Comp Rate</p>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">$138</h3>
+<span class="text-xs font-medium text-rose-500">-2% vs yesterday</span>
+</div>
+</div>
+</div>
+<!-- Main Input Form Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: Form -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark shadow-sm">
+<div class="border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">New Data Entry</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Input today's metrics for AI processing.</p>
+</div>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Draft</span>
+</div>
+<div class="p-6">
+<form class="flex flex-col gap-6">
+<!-- Section 1: Hotel Metrics -->
+<div>
+<h4 class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">Hotel Metrics</h4>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300">Occupancy Rate (%)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">percent</span>
+<input class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-slate-500" placeholder="75" type="number"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300">Avg Daily Rate (ADR)</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">attach_money</span>
+<input class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-slate-500" placeholder="150.00" type="number"/>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-800 w-full"></div>
+<!-- Section 2: Market Context -->
+<div>
+<h4 class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">Market Context</h4>
+<div class="grid grid-cols-1 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300">Local Event / Context</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">festival</span>
+<input class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-slate-500" placeholder="e.g., Tech Conference Downtown" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300">Event Impact Level</label>
+<select class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2.5 px-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+<option>High Impact</option>
+<option>Medium Impact</option>
+<option>Low Impact</option>
+<option>No Event</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300">Competitor Rate Avg</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-slate-400 material-symbols-outlined text-[20px]">storefront</span>
+<input class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-slate-500" placeholder="140.00" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-4 flex items-center justify-end gap-3 pt-2">
+<button class="rounded-lg border border-slate-300 dark:border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">
+                                                Cancel
+                                            </button>
+<button class="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-all active:scale-95" type="button">
+                                                Submit Analysis
+                                            </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Recent Submissions (Mobile/Small screens only view, hidden on large) -->
+<div class="lg:hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-slate-900 dark:text-white">Recent Submissions</h3>
+</div>
+<div class="p-4">
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+<div>
+<p class="font-semibold text-sm dark:text-white">Oct 24, 2023</p>
+<p class="text-xs text-slate-500">72% Occ • Concert</p>
+</div>
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+<div>
+<p class="font-semibold text-sm dark:text-white">Oct 23, 2023</p>
+<p class="text-xs text-slate-500">68% Occ • No Event</p>
+</div>
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Recent Submissions List (Desktop) & Helper Info -->
+<div class="hidden lg:flex flex-col gap-6">
+<!-- Recent Submissions Card -->
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark shadow-sm h-full max-h-[600px]">
+<div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4">
+<h3 class="font-bold text-slate-900 dark:text-white">Recent Submissions</h3>
+<button class="text-xs font-medium text-primary hover:text-primary-light">View All</button>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<table class="w-full text-left text-sm text-slate-500 dark:text-slate-400">
+<thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500 dark:text-slate-400 sticky top-0">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Date</th>
+<th class="px-6 py-3 font-medium" scope="col">Occ %</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">Oct 24</td>
+<td class="whitespace-nowrap px-6 py-4">72%</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">Oct 23</td>
+<td class="whitespace-nowrap px-6 py-4">68%</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">Oct 22</td>
+<td class="whitespace-nowrap px-6 py-4">65%</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">Oct 21</td>
+<td class="whitespace-nowrap px-6 py-4">70%</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<span class="inline-flex items-center rounded-full bg-yellow-500/10 px-2 py-1 text-xs font-medium text-yellow-500 ring-1 ring-inset ring-yellow-500/20">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900 dark:text-white">Oct 20</td>
+<td class="whitespace-nowrap px-6 py-4">62%</td>
+<td class="whitespace-nowrap px-6 py-4 text-right">
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">Optimized</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="rounded-xl bg-gradient-to-br from-indigo-900 to-slate-900 p-6 text-white shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 h-24 w-24 rounded-full bg-primary/30 blur-2xl transition-all duration-700 group-hover:bg-primary/50"></div>
+<div class="relative z-10">
+<div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 backdrop-blur-sm">
+<span class="material-symbols-outlined text-yellow-300">auto_awesome</span>
+</div>
+<h4 class="mb-2 text-lg font-bold">AI Insight</h4>
+<p class="text-sm text-slate-200">Based on recent competitor drops, consider lowering weekend rates by 4% to capture leisure volume.</p>
+<button class="mt-4 text-xs font-semibold uppercase tracking-wider text-primary-light hover:text-white transition-colors">Apply Recommendation →</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

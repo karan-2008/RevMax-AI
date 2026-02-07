@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevMax AI Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1b242e",
+                        "surface-highlight": "#25303d",
+                        "text-secondary": "#9cabba",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased">
+<div class="relative flex min-h-screen w-full flex-row overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="hidden w-72 flex-col justify-between border-r border-gray-800 bg-background-dark p-4 lg:flex">
+<div class="flex flex-col gap-6">
+<!-- Branding -->
+<div class="flex items-center gap-3 px-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-blue-600 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold text-white leading-tight tracking-tight">RevMax AI</h1>
+<p class="text-text-secondary text-xs font-medium">Dynamic Pricing</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-all hover:bg-surface-highlight hover:text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-all hover:bg-surface-highlight hover:text-white" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-sm font-medium">Calendar</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-all hover:bg-surface-highlight hover:text-white" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<div class="my-2 h-px bg-gray-800"></div>
+<a class="group flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary transition-all" href="#">
+<span class="material-symbols-outlined fill-1">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-all hover:bg-surface-highlight hover:text-white" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Team</span>
+</a>
+</nav>
+</div>
+<!-- Footer / Logout -->
+<div class="flex flex-col gap-4">
+<div class="rounded-xl bg-surface-highlight p-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 overflow-hidden rounded-full bg-gray-700 bg-cover bg-center" data-alt="User avatar placeholder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZP1QnFXU5JtO9rsGRiC0YOPIpU8KY8m2eGsRIM-B81xPqgIP8SJZ9KJ5zyw5j_RPwF37GUj6FX_eXUKvemAEXoDiERl6xReztdnwYRlNu7rTPw9ztHrArb8pPcj5pvfQxERp3mjJX2OwlHynfxaCRWUcagg-ndz8lO7szFeK-mweNpb-X5xrhg-1MmH9qAC0m60hqPPnNIy_BxuFWkK78OPBLloajtw6IJIE5Vb8jpD8X9Nkp8lLiUIm-6rksgqEpRtYYa1ckHw');"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="truncate text-sm font-medium text-white">Alex Morgan</p>
+<p class="truncate text-xs text-text-secondary">Hotel Manager</p>
+</div>
+</div>
+</div>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:text-red-400" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-gray-200 bg-background-light/80 px-8 backdrop-blur-md dark:border-gray-800 dark:bg-background-dark/80">
+<div class="flex items-center gap-4 lg:hidden">
+<span class="material-symbols-outlined text-text-secondary">menu</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Settings</h2>
+<div class="flex items-center gap-4">
+<button class="flex h-9 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-surface-highlight dark:text-gray-200 dark:hover:bg-gray-700">
+                        Discard
+                    </button>
+<button class="flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white shadow-lg shadow-primary/20 transition-all hover:bg-blue-600 hover:shadow-primary/40">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Save Changes
+                    </button>
+</div>
+</header>
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8 md:px-8">
+<!-- Page Header -->
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl font-black text-slate-900 dark:text-white">Configuration</h1>
+<p class="text-slate-500 dark:text-text-secondary">Manage your property details, AI pricing logic, and team access permissions.</p>
+</div>
+<!-- Grid Layout for Settings Sections -->
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+<!-- Left Column: General & User Management -->
+<div class="flex flex-col gap-8 lg:col-span-7">
+<!-- General Settings Card -->
+<section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-surface-dark">
+<div class="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/20">
+<span class="material-symbols-outlined text-primary">domain</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">General Settings</h3>
+<p class="text-sm text-slate-500 dark:text-text-secondary">Basic information about your property.</p>
+</div>
+</div>
+<div class="grid gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-gray-300">Hotel Name</label>
+<input class="w-full rounded-lg border-gray-200 bg-gray-50 px-4 py-3 text-sm text-slate-900 focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-highlight dark:text-white dark:placeholder-gray-500" placeholder="Enter hotel name" type="text" value="Grand Plaza Hotel &amp; Spa"/>
+</div>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-gray-300">Timezone</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border-gray-200 bg-gray-50 px-4 py-3 text-sm text-slate-900 focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-highlight dark:text-white">
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT+00:00) London</option>
+<option>(GMT+01:00) Paris</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-gray-400">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-slate-700 dark:text-gray-300">Base Currency</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border-gray-200 bg-gray-50 px-4 py-3 text-sm text-slate-900 focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-highlight dark:text-white">
+<option>USD - US Dollar</option>
+<option>EUR - Euro</option>
+<option>GBP - British Pound</option>
+<option>JPY - Japanese Yen</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-gray-400">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- User Management Card -->
+<section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-surface-dark">
+<div class="mb-6 flex items-center justify-between border-b border-gray-100 pb-4 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-900/20">
+<span class="material-symbols-outlined text-indigo-500">manage_accounts</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">User Management</h3>
+<p class="text-sm text-slate-500 dark:text-text-secondary">Manage access to the platform.</p>
+</div>
+</div>
+<button class="rounded-lg bg-surface-highlight px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-surface-highlight/80 hover:text-white">
+                                    + Invite User
+                                </button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- User Row 1 -->
+<div class="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-surface-highlight/50">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlPBY-NRriaZ53XN0BU4RDCdDwpRmtUzVt7XZql5ltG6DauBpvJcG1Iqdte8rKPLnzNyPlcMvckcQl3CdqNs7eOwDC7ep2ejyfYzpZdBlTSTA6fV9D1IJYdoo56cSyGquRQMWIb82iUz1RzkGThF0bY-HrcIPkjJAarhpITouDJ7QQUvCRrjb5WCKHeyCCa3PsjtH2HUXl2a4jt6MokUnOyLpN3V-azG46vphLRyK0i6lJq-WLN9KPePHjnoEH87mG94B8KDbmGQ');"></div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-gray-400">alex.m@grandplaza.com</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500">Admin</span>
+<button class="text-gray-400 hover:text-white"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+</div>
+<!-- User Row 2 -->
+<div class="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-surface-highlight/50">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-cover bg-center" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHApJxrg7qYSlfxaB-Tw9YS_68aicxQbucoht_s3l4YM744s93I6CvPwATTyw56UWaShoZ5CEQjYDHk13XAY39KkpJ442jq31EEnBq__7IPTU18ZhGJMyg9FJJM1Zo9bBqC4UfqWZEvRprwE3r-HDETDMbJTenn_XN7-eXz-IIOh6prpwYSdTFrMVabKdkIJ73CosLw4HIyGwH4sxmmnJzkLANW9GLQcYTteg-NriswwuWM-NG2jLxv8GjpTwenLZT_N7quEQaxg');"></div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Sarah Jenkins</p>
+<p class="text-xs text-slate-500 dark:text-gray-400">s.jenkins@grandplaza.com</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="rounded-full bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-500">Editor</span>
+<button class="text-gray-400 hover:text-white"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: AI Parameters -->
+<div class="flex flex-col gap-8 lg:col-span-5">
+<!-- AI Logic Card -->
+<section class="h-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-surface-dark">
+<div class="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-purple-50 dark:bg-purple-900/20">
+<span class="material-symbols-outlined text-purple-500">psychology</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">AI Parameters</h3>
+<p class="text-sm text-slate-500 dark:text-text-secondary">Fine-tune the pricing engine behavior.</p>
+</div>
+</div>
+<div class="flex flex-col gap-8">
+<!-- Price Range -->
+<div class="flex flex-col gap-4">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Price Guardrails</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-slate-500 dark:text-text-secondary">Floor Price (Min)</label>
+<div class="relative">
+<span class="absolute left-3 top-3 text-gray-500">$</span>
+<input class="w-full rounded-lg border-gray-200 bg-gray-50 pl-7 pr-4 py-2.5 text-sm font-bold text-slate-900 focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-highlight dark:text-white" type="number" value="120"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-medium text-slate-500 dark:text-text-secondary">Ceiling Price (Max)</label>
+<div class="relative">
+<span class="absolute left-3 top-3 text-gray-500">$</span>
+<input class="w-full rounded-lg border-gray-200 bg-gray-50 pl-7 pr-4 py-2.5 text-sm font-bold text-slate-900 focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-highlight dark:text-white" type="number" value="850"/>
+</div>
+</div>
+</div>
+<p class="text-xs text-slate-400">The AI will never price below floor or above ceiling automatically.</p>
+</div>
+<hr class="border-gray-200 dark:border-gray-700"/>
+<!-- Sensitivity Slider -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Pricing Aggressiveness</h4>
+<span class="text-xs font-bold text-primary">Balanced</span>
+</div>
+<div class="px-1">
+<input class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-primary dark:bg-surface-highlight" max="3" min="1" type="range" value="2"/>
+<div class="mt-2 flex justify-between text-xs font-medium text-gray-400">
+<span>Conservative</span>
+<span>Balanced</span>
+<span>Aggressive</span>
+</div>
+</div>
+</div>
+<hr class="border-gray-200 dark:border-gray-700"/>
+<!-- Toggles -->
+<div class="flex flex-col gap-4">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Advanced Features</h4>
+<label class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-100 p-3 hover:bg-gray-50 dark:border-gray-700/50 dark:hover:bg-surface-highlight/30">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Auto-Publish Rates</span>
+<span class="text-xs text-slate-500 dark:text-gray-400">Push changes directly to PMS.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</div>
+</label>
+<label class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-100 p-3 hover:bg-gray-50 dark:border-gray-700/50 dark:hover:bg-surface-highlight/30">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Competitor Parity</span>
+<span class="text-xs text-slate-500 dark:text-gray-400">Match lowest competitor price.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</div>
+</label>
+<label class="flex cursor-pointer items-center justify-between rounded-lg border border-gray-100 p-3 hover:bg-gray-50 dark:border-gray-700/50 dark:hover:bg-surface-highlight/30">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Demand Events</span>
+<span class="text-xs text-slate-500 dark:text-gray-400">Factor local events into forecast.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

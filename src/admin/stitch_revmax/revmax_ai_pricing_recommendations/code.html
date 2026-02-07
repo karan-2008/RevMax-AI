@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevMax AI - Pricing Recommendations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "primary-dark": "#0b6bc9",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a2430",
+                        "card-dark": "#1e2936",
+                        "accent-green": "#0bda5b",
+                        "accent-red": "#ff4d4d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111418; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b4754; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5a6b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-72 h-full bg-[#111418] border-r border-[#283039] shrink-0">
+<div class="flex flex-col h-full p-4 justify-between">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="relative flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-tight">RevMax AI</h1>
+<p class="text-[#9cabba] text-xs font-medium">Dynamic Pricing</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9cabba] hover:bg-[#1e252e] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-white border-l-2 border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-primary font-variation-fill">recommend</span>
+<span class="text-sm font-medium">Recommendations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9cabba] hover:bg-[#1e252e] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">bed</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9cabba] hover:bg-[#1e252e] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9cabba] hover:bg-[#1e252e] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- User Profile -->
+<div class="flex flex-col gap-3 mt-auto">
+<div class="h-px bg-[#283039] w-full"></div>
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="size-9 rounded-full bg-cover bg-center ring-2 ring-[#283039]" data-alt="User profile picture of a man" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABDWqRxtUMXiATJABqYC7OiNWTbeJnNR8MiNzXizQyOb2GrUYjBsxxaBOe4t3NE6Uey6ZFoJyrJzOE4LT_Rp1NWWcQMk39ETAIxZObAR3fqzup9UTPGUnz8E2yoByAMAux3XQ87rOnFLeY_dSE1IgOMjTj8o7opjT1NGF0QRrU5yE4P2mUoFwGZvbVIckOrb04vjWpnlM7_H5fciEm05_aVgautTpFtws8lzpPL_aVRnp3JC47PRcKb7deRoTF0TfM-5QvzMY94A');"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-white text-sm font-medium truncate">Alex Morgan</p>
+<p class="text-[#9cabba] text-xs truncate">Revenue Manager</p>
+</div>
+<button class="ml-auto text-[#9cabba] hover:text-white">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 h-full overflow-y-auto bg-background-light dark:bg-background-dark relative">
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#283039] px-6 py-5">
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-[#9cabba] text-sm font-medium mb-1">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-white">Recommendations</span>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Pricing Recommendations</h1>
+<p class="text-[#9cabba] text-sm">AI-driven insights for <span class="text-white font-medium">Oct 24, 2023</span></p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 h-10 px-4 rounded-xl border border-[#3b4754] bg-[#1a2430] hover:bg-[#283039] text-white text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Filters</span>
+</button>
+<button class="flex items-center gap-2 h-10 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Apply All Recommendations</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-6 md:p-8 max-w-[1400px] mx-auto flex flex-col gap-8">
+<!-- KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1 rounded-2xl p-6 bg-card-dark border border-[#283039] hover:border-[#3b4754] transition-all group relative overflow-hidden">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">monetization_on</span>
+</div>
+<p class="text-[#9cabba] text-sm font-medium">Total Revenue Opportunity</p>
+<div class="flex items-end gap-3 mt-1">
+<p class="text-white text-3xl font-bold tracking-tight">+$1,240</p>
+<span class="flex items-center text-accent-green text-sm font-medium bg-accent-green/10 px-2 py-0.5 rounded-full mb-1">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                5.2%
+                            </span>
+</div>
+<p class="text-[#64748b] text-xs mt-2">Based on 84 room updates</p>
+</div>
+<div class="flex flex-col gap-1 rounded-2xl p-6 bg-card-dark border border-[#283039] hover:border-[#3b4754] transition-all group relative overflow-hidden">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-purple-500">trending_up</span>
+</div>
+<p class="text-[#9cabba] text-sm font-medium">Average Rate Increase</p>
+<div class="flex items-end gap-3 mt-1">
+<p class="text-white text-3xl font-bold tracking-tight">+12%</p>
+<span class="flex items-center text-accent-green text-sm font-medium bg-accent-green/10 px-2 py-0.5 rounded-full mb-1">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                2.1%
+                            </span>
+</div>
+<p class="text-[#64748b] text-xs mt-2">Vs. Last 30 Days Average</p>
+</div>
+<div class="flex flex-col gap-1 rounded-2xl p-6 bg-card-dark border border-[#283039] hover:border-[#3b4754] transition-all group relative overflow-hidden">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-blue-400">psychology</span>
+</div>
+<p class="text-[#9cabba] text-sm font-medium">AI Confidence Level</p>
+<div class="flex items-end gap-3 mt-1">
+<p class="text-white text-3xl font-bold tracking-tight">94%</p>
+<span class="flex items-center text-primary text-sm font-medium bg-primary/10 px-2 py-0.5 rounded-full mb-1">
+                                High
+                            </span>
+</div>
+<p class="text-[#64748b] text-xs mt-2">Model v2.4 (Updated 2h ago)</p>
+</div>
+</section>
+<!-- Room Analysis Section -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-[#283039] pb-4">
+<h2 class="text-white text-lg font-bold">Room Type Analysis</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-[#283039] text-white text-xs font-medium hover:bg-[#3b4754] transition-colors">All Rooms</button>
+<button class="px-3 py-1.5 rounded-lg bg-transparent text-[#9cabba] text-xs font-medium hover:bg-[#283039] hover:text-white transition-colors">High Confidence</button>
+<button class="px-3 py-1.5 rounded-lg bg-transparent text-[#9cabba] text-xs font-medium hover:bg-[#283039] hover:text-white transition-colors">Price Increase</button>
+<button class="px-3 py-1.5 rounded-lg bg-transparent text-[#9cabba] text-xs font-medium hover:bg-[#283039] hover:text-white transition-colors">Price Decrease</button>
+</div>
+</div>
+<!-- Grid of Room Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1: Standard King -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">single_bed</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Standard King</h3>
+<p class="text-[#64748b] text-xs">Room 101-120</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-900/30 border border-green-800/50">
+<span class="material-symbols-outlined text-accent-green text-[16px]">verified</span>
+<span class="text-accent-green text-xs font-bold">96% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium line-through decoration-red-500/50 decoration-2">$145</p>
+</div>
+<div class="flex flex-col relative">
+<!-- Glow effect -->
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$168</p>
+<span class="text-accent-green text-xs font-bold bg-accent-green/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span>
+                                                16%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Local conference surge demand.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-md shadow-primary/10 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 2: Deluxe Queen -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">king_bed</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Deluxe Queen</h3>
+<p class="text-[#64748b] text-xs">Room 201-220</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-yellow-900/30 border border-yellow-800/50">
+<span class="material-symbols-outlined text-yellow-500 text-[16px]">bolt</span>
+<span class="text-yellow-500 text-xs font-bold">88% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium line-through decoration-red-500/50 decoration-2">$180</p>
+</div>
+<div class="flex flex-col relative">
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$195</p>
+<span class="text-accent-green text-xs font-bold bg-accent-green/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span>
+                                                8%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Competitor price hike detected.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-md shadow-primary/10 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 3: Executive Suite -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Executive Suite</h3>
+<p class="text-[#64748b] text-xs">Room 501-505</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-blue-900/30 border border-blue-800/50">
+<span class="material-symbols-outlined text-blue-400 text-[16px]">analytics</span>
+<span class="text-blue-400 text-xs font-bold">92% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium text-white">$450</p>
+</div>
+<div class="flex flex-col relative">
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$425</p>
+<span class="text-accent-red text-xs font-bold bg-accent-red/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_downward</span>
+                                                5%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Low occupancy forecast.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-md shadow-primary/10 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 4: Ocean View -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">water_lux</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Ocean View</h3>
+<p class="text-[#64748b] text-xs">Room 301-320</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-900/30 border border-green-800/50">
+<span class="material-symbols-outlined text-accent-green text-[16px]">verified</span>
+<span class="text-accent-green text-xs font-bold">98% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium line-through decoration-red-500/50 decoration-2">$220</p>
+</div>
+<div class="flex flex-col relative">
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$265</p>
+<span class="text-accent-green text-xs font-bold bg-accent-green/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span>
+                                                20%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Weekend festival booking pace.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-md shadow-primary/10 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 5: Family Suite -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Family Suite</h3>
+<p class="text-[#64748b] text-xs">Room 401-410</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-yellow-900/30 border border-yellow-800/50">
+<span class="material-symbols-outlined text-yellow-500 text-[16px]">bolt</span>
+<span class="text-yellow-500 text-xs font-bold">85% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium line-through decoration-red-500/50 decoration-2">$310</p>
+</div>
+<div class="flex flex-col relative">
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$335</p>
+<span class="text-accent-green text-xs font-bold bg-accent-green/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span>
+                                                8%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Seasonal family travel trend.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-md shadow-primary/10 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Card 6: Penthouse -->
+<div class="flex flex-col rounded-2xl bg-card-dark border border-[#283039] overflow-hidden group hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-[#283039] flex items-center justify-center text-[#9cabba]">
+<span class="material-symbols-outlined">star</span>
+</div>
+<div>
+<h3 class="text-white font-semibold text-base">Penthouse</h3>
+<p class="text-[#64748b] text-xs">Room 601</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-blue-900/30 border border-blue-800/50">
+<span class="material-symbols-outlined text-blue-400 text-[16px]">analytics</span>
+<span class="text-blue-400 text-xs font-bold">90% Match</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2 p-4 rounded-xl bg-[#111418] border border-[#283039]">
+<div class="flex flex-col">
+<p class="text-[#64748b] text-xs font-medium uppercase tracking-wider mb-1">Current</p>
+<p class="text-[#9cabba] text-lg font-medium text-white">$1,200</p>
+</div>
+<div class="flex flex-col relative">
+<div class="absolute -inset-4 bg-primary/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1 relative z-10">AI Recommends</p>
+<div class="flex items-center gap-2 relative z-10">
+<p class="text-white text-2xl font-bold">$1,200</p>
+<span class="text-[#9cabba] text-xs font-bold bg-[#283039] px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">remove</span>
+                                                0%
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[#9cabba] text-[18px]">info</span>
+<p class="text-[#9cabba] text-sm">Reason: <span class="text-white">Optimal rate achieved.</span></p>
+</div>
+</div>
+<div class="mt-auto border-t border-[#283039] p-4 flex gap-3">
+<button class="flex-1 h-9 rounded-lg border border-[#3b4754] hover:bg-[#283039] text-[#9cabba] hover:text-white text-sm font-medium transition-colors">Ignore</button>
+<button class="flex-1 h-9 rounded-lg bg-primary/20 text-primary-dark cursor-not-allowed text-sm font-bold shadow-none">No Action</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>
